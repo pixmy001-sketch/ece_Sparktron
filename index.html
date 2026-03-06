@@ -1,0 +1,1087 @@
+<!DOCTYPE html>
+<html lang="ta" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sparktron 2K26 - Thamirabharani Engineering College</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                        tech: ['Orbitron', 'sans-serif'],
+                    },
+                    colors: {
+                        cyan: '#00f3ff',
+                        darkBg: '#0a0a0a',
+                        cardBg: '#151515'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom CSS for Animations & Effects */
+        body {
+            background-color: #0a0a0a;
+            color: #ffffff;
+            overflow-x: hidden;
+            cursor: none; /* Hide default cursor for custom cursor */
+        }
+
+        /* --- Custom Cursor Animation (NEW SMOOTH FLUID RING) --- */
+        .cursor-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #00f3ff;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 10px #00f3ff, 0 0 20px #00f3ff;
+        }
+        .cursor-ring {
+            width: 34px;
+            height: 34px;
+            border: 2px solid #fc00ff;
+            border-radius: 50%;
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: width 0.3s ease-out, height 0.3s ease-out, border-color 0.3s ease-out, background-color 0.3s ease-out;
+            box-shadow: 0 0 15px rgba(252, 0, 255, 0.4);
+            will-change: transform;
+        }
+        /* Hover state for links/buttons */
+        .cursor-ring.hovered {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(0, 243, 255, 0.1);
+            border-color: #00f3ff;
+            box-shadow: 0 0 20px rgba(0, 243, 255, 0.6);
+        }
+        
+        /* Interactive elements cursor override */
+        a, button, .card-container, input, textarea {
+            cursor: none;
+        }
+
+        /* --- Cinematic Loader Animation --- */
+        #loader-wrapper {
+            position: fixed;
+            inset: 0;
+            background-color: #000;
+            z-index: 9999;
+            overflow: hidden;
+        }
+        .space-bg {
+            background: radial-gradient(circle at center, rgba(15, 25, 40, 0.8) 0%, rgba(0, 0, 0, 1) 70%);
+        }
+        .shake-active {
+            animation: cinematicShake 0.6s cubic-bezier(.36,.07,.19,.97) both;
+        }
+        @keyframes cinematicShake {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            10%, 90% { transform: translate3d(-4px, 4px, 0) rotate(-1deg); }
+            20%, 80% { transform: translate3d(6px, -6px, 0) rotate(1deg); }
+            30%, 50%, 70% { transform: translate3d(-10px, 8px, 0) rotate(-2deg); }
+            40%, 60% { transform: translate3d(10px, -8px, 0) rotate(2deg); }
+        }
+        .chrome-text {
+            background: linear-gradient(
+                to bottom, #ffffff 0%, #e6e6e6 20%, #8a8a8a 40%, #242424 50%, #000000 53%, #5a5a5a 55%, #d1d1d1 80%, #ffffff 100%
+            );
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0px -2px 1px rgba(255, 255, 255, 0.8)) drop-shadow(0px 3px 4px rgba(0, 0, 0, 0.9));
+        }
+        .electric-glow {
+            text-shadow: 0 0 10px rgba(0, 243, 255, 0.2), 0 0 20px rgba(0, 243, 255, 0.2), 0 0 40px rgba(0, 243, 255, 0.3), 0 0 80px rgba(0, 243, 255, 0.4);
+            animation: neonFlicker 3s infinite alternate;
+        }
+        @keyframes neonFlicker {
+            0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% { opacity: 1; filter: drop-shadow(0 0 15px rgba(0, 243, 255, 0.4)); }
+            20%, 24%, 55% { opacity: 0.8; filter: drop-shadow(0 0 5px rgba(0, 243, 255, 0.1)); }
+            22% { opacity: 0.9; }
+        }
+        .reveal-hidden {
+            opacity: 0;
+            transform: scale(0.5) translateZ(-500px);
+            filter: blur(20px);
+        }
+        .reveal-active {
+            opacity: 1;
+            transform: scale(1) translateZ(0);
+            filter: blur(0px);
+            transition: all 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .subtitle-hidden {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        .subtitle-active {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 1.5s ease-out;
+        }
+        .fade-out-screen {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.5s ease-in-out;
+        }
+        .fade-out-active {
+            opacity: 1;
+            z-index: 100;
+        }
+
+        /* --- Scroll Animation Classes (Enhanced) --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(80px) scale(0.95);
+            filter: blur(8px);
+            transition: all 0.9s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+
+        /* --- Parallax Hero Section --- */
+        #home {
+            background-image: linear-gradient(rgba(10, 10, 10, 0.8), rgba(10, 10, 10, 0.9)), url('https://images.unsplash.com/photo-1518770660439-4636190af475?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+
+        /* --- Animated Title --- */
+        .glitch-text {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            position: relative;
+            text-shadow: 0.05em 0 0 #00fffc, -0.03em -0.04em 0 #fc00ff,
+                         0.025em 0.04em 0 #fffc00;
+            animation: glitch 3s infinite;
+        }
+        @keyframes glitch {
+            0% { text-shadow: 0.05em 0 0 #00fffc, -0.03em -0.04em 0 #fc00ff, 0.025em 0.04em 0 #fffc00; }
+            15% { text-shadow: 0.05em 0 0 #00fffc, -0.03em -0.04em 0 #fc00ff, 0.025em 0.04em 0 #fffc00; }
+            16% { text-shadow: -0.05em -0.025em 0 #00fffc, 0.025em 0.035em 0 #fc00ff, -0.05em -0.05em 0 #fffc00; }
+            49% { text-shadow: -0.05em -0.025em 0 #00fffc, 0.025em 0.035em 0 #fc00ff, -0.05em -0.05em 0 #fffc00; }
+            50% { text-shadow: 0.05em 0.035em 0 #00fffc, 0.03em 0 0 #fc00ff, 0 -0.04em 0 #fffc00; }
+            99% { text-shadow: 0.05em 0.035em 0 #00fffc, 0.03em 0 0 #fc00ff, 0 -0.04em 0 #fffc00; }
+            100% { text-shadow: -0.025em 0 0 #00fffc, -0.025em -0.025em 0 #fc00ff, -0.025em -0.05em 0 #fffc00; }
+        }
+
+        /* --- Typing Effect Cursor --- */
+        .typing-cursor::after {
+            content: '|';
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        /* ========================================================
+           MERGED 3D CARDS LOGIC
+           ======================================================== */
+        .card-container {
+            perspective: 1000px;
+            width: 100%;
+            height: 380px;
+        }
+
+        .card-3d {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease, box-shadow 0.3s ease;
+            border-radius: 1rem;
+        }
+        
+        .card-container:hover .card-3d {
+            box-shadow: 0 20px 40px rgba(0, 243, 255, 0.15);
+        }
+
+        .card-border-layer {
+            position: absolute;
+            inset: 0;
+            border-radius: 1rem;
+            overflow: hidden;
+            transform: translateZ(-1px);
+        }
+        .card-border-layer::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: conic-gradient(from 0deg, transparent 60%, #00f3ff 100%);
+            animation: spinBorder 3s linear infinite;
+        }
+
+        @keyframes spinBorder {
+            100% { transform: rotate(360deg); }
+        }
+
+        .card-bg {
+            position: absolute;
+            inset: 3px;
+            background: linear-gradient(145deg, #151515, #080808);
+            border-radius: calc(1rem - 3px);
+            transform: translateZ(0);
+        }
+
+        .card-content {
+            position: absolute;
+            inset: 0;
+            transform-style: preserve-3d;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            pointer-events: none;
+        }
+
+        .card-pop {
+            transform: translateZ(30px);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.4s ease;
+        }
+        .card-pop-text {
+            transform: translateZ(20px);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .card-pop-badge {
+            transform: translateZ(25px);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card-container:hover .card-pop {
+            transform: translateZ(100px) scale(1.15);
+            filter: drop-shadow(0 15px 25px rgba(0,0,0,0.8));
+        }
+        .card-container:hover .card-pop-text {
+            transform: translateZ(70px);
+            text-shadow: 0 10px 15px rgba(0,0,0,0.5);
+        }
+        .card-container:hover .card-pop-badge {
+            transform: translateZ(50px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.5);
+        }
+
+        .card-container.non-tech .card-border-layer::before {
+            background: conic-gradient(from 0deg, transparent 60%, #fc00ff 100%);
+        }
+        .card-container.non-tech:hover .card-3d {
+            box-shadow: 0 20px 40px rgba(252, 0, 255, 0.15);
+        }
+
+        /* --- Glowing Button --- */
+        .btn-glow {
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+            z-index: 1;
+        }
+        .btn-glow::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+        .btn-glow:hover::before {
+            left: 100%;
+        }
+        .btn-glow:hover {
+            box-shadow: 0 0 15px #00f3ff, 0 0 30px #00f3ff;
+            transform: translateY(-3px);
+        }
+
+        .nav-link { position: relative; }
+        .nav-link::after {
+            content: '';
+            position: absolute; width: 0; height: 2px;
+            bottom: -5px; left: 0; background-color: #00f3ff;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+    </style>
+</head>
+<body class="antialiased selection:bg-cyan selection:text-black">
+
+    <!-- New Custom Smooth Cursor -->
+    <div class="cursor-dot" id="cursor-dot"></div>
+    <div class="cursor-ring" id="cursor-ring"></div>
+
+    <!-- Cinematic Loading Screen -->
+    <div id="loader-wrapper">
+        <div id="scene-wrapper" class="relative w-full h-full flex items-center justify-center space-bg">
+            <!-- Starfield Canvas -->
+            <canvas id="starsCanvas" class="absolute inset-0 z-0"></canvas>
+            <!-- Fx Canvas (Lightning, Particles, Energy Rings) -->
+            <canvas id="fxCanvas" class="absolute inset-0 z-10"></canvas>
+            <!-- White Bloom Flash Overlay -->
+            <div id="flashOverlay" class="absolute inset-0 bg-white opacity-0 z-20 pointer-events-none transition-opacity duration-100 ease-out"></div>
+            <!-- Typography Reveal Container -->
+            <div id="textContainer" class="relative z-30 flex flex-col items-center justify-center pointer-events-none">
+                <p id="welcomeText" class="subtitle-hidden font-sans font-thin tracking-[0.5em] text-gray-300 text-lg md:text-2xl mb-4 uppercase">
+                    Welcome to
+                </p>
+                <h1 id="mainTitle" class="reveal-hidden font-tech font-black text-5xl md:text-7xl lg:text-9xl chrome-text electric-glow text-center leading-none">
+                    SPARKTRON<br/><span class="text-4xl md:text-6xl lg:text-8xl">2K26</span>
+                </h1>
+            </div>
+        </div>
+        <!-- Final Fade Out Overlay -->
+        <div id="finalFade" class="absolute inset-0 bg-black fade-out-screen"></div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <nav id="navbar" class="fixed w-full z-40 transition-all duration-300 py-4 backdrop-blur-md bg-black/60 border-b border-white/10">
+        <div class="container mx-auto px-6 md:px-12 flex justify-between items-center">
+            <a href="#home" class="flex items-center gap-3 group">
+                <i class="fa-solid fa-microchip text-cyan text-3xl group-hover:rotate-180 transition-transform duration-500"></i>
+                <span class="font-tech font-bold text-xl tracking-wider text-white group-hover:text-cyan transition-colors">SPARKTRON</span>
+            </a>
+            
+            <button id="mobile-menu-btn" class="md:hidden text-white text-2xl focus:outline-none">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+            <ul class="hidden md:flex space-x-8 font-semibold text-sm uppercase tracking-widest">
+                <li><a href="#home" class="nav-link text-white hover:text-cyan transition-colors active">Home</a></li>
+                <li><a href="#events" class="nav-link text-white hover:text-cyan transition-colors">Events</a></li>
+                <li><a href="#about" class="nav-link text-white hover:text-cyan transition-colors">About</a></li>
+                <li><a href="#contact" class="nav-link text-white hover:text-cyan transition-colors">Contact</a></li>
+            </ul>
+        </div>
+        
+        <div id="mobile-menu" class="hidden md:hidden absolute top-full left-0 w-full bg-black/95 border-b border-cyan/30 flex-col items-center py-6 space-y-4 z-40">
+            <a href="#home" class="text-white hover:text-cyan font-semibold uppercase tracking-widest">Home</a>
+            <a href="#events" class="text-white hover:text-cyan font-semibold uppercase tracking-widest">Events</a>
+            <a href="#about" class="text-white hover:text-cyan font-semibold uppercase tracking-widest">About</a>
+            <a href="#contact" class="text-white hover:text-cyan font-semibold uppercase tracking-widest">Contact</a>
+        </div>
+    </nav>
+
+    <!-- Home / Hero Section -->
+    <section id="home" class="min-h-screen flex flex-col justify-center items-center pt-24 pb-16 px-4 relative">
+        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-black/50 to-darkBg z-0"></div>
+        
+        <div class="z-10 text-center w-full max-w-5xl mx-auto flex flex-col items-center reveal">
+            <h2 class="text-2xl md:text-4xl font-bold text-gray-300 mb-2 tracking-wide uppercase">
+                Thamirabharani Engineering College
+            </h2>
+            
+            <div class="h-8 md:h-12 mb-6">
+                <span id="typing-text" class="text-lg md:text-2xl text-cyan font-medium typing-cursor"></span>
+            </div>
+
+            <h1 class="glitch-text font-tech mb-8">
+                SPARKTRON 2K26
+            </h1>
+
+            <div class="mt-8 bg-cardBg/80 backdrop-blur-sm border border-cyan/30 rounded-2xl p-8 max-w-md w-full shadow-[0_0_30px_rgba(0,243,255,0.1)] reveal" style="transition-delay: 200ms;">
+                <h3 class="text-xl font-bold text-white mb-4">Register Now</h3>
+                
+                <div class="bg-white p-2 rounded-xl inline-block mb-4 shadow-[0_0_15px_rgba(255,255,255,0.2)]">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=upi://pay?pa=symposium@college&pn=Sparktron&cu=INR" alt="[QR Code for Payment]" class="w-32 h-32 object-contain rounded-lg">
+                </div>
+                
+                <p class="text-sm text-gray-300 mb-6 bg-cyan/10 p-3 rounded-lg border border-cyan/20">
+                    <i class="fa-solid fa-circle-info text-cyan mr-2"></i>
+                    Pay pannitu register pannunga.<br>
+                    <span class="text-cyan font-semibold">Pay pannunatha screenshot eduthukonga!</span>
+                </p>
+                
+                <button class="btn-glow w-full bg-transparent border-2 border-cyan text-cyan font-bold font-tech uppercase tracking-widest py-3 px-6 rounded-lg flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-rocket"></i> Proceed to Register
+                </button>
+            </div>
+        </div>
+        
+        <a href="#events" class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-cyan animate-bounce z-10 text-3xl">
+            <i class="fa-solid fa-angles-down"></i>
+        </a>
+    </section>
+
+    <!-- Events Section -->
+    <section id="events" class="py-20 px-6 bg-darkBg relative">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-tech font-bold text-white mb-4">
+                    <span class="text-cyan">Our</span> Events
+                </h2>
+                <div class="w-24 h-1 bg-cyan mx-auto rounded-full"></div>
+            </div>
+
+            <!-- Technical Events -->
+            <h3 class="text-2xl font-bold text-gray-300 mb-8 border-l-4 border-cyan pl-4 reveal">Technical Events</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 mb-16">
+                <!-- Card 1 -->
+                <div class="card-container reveal">
+                    <div class="card-3d border border-cyan/20">
+                        <div class="card-border-layer"></div>
+                        <div class="card-bg"></div>
+                        <div class="card-content">
+                            <i class="fa-solid fa-file-powerpoint text-6xl text-cyan mb-5 card-pop drop-shadow-[0_0_15px_rgba(0,243,255,0.4)]"></i>
+                            <h3 class="text-2xl font-bold font-tech text-white card-pop-text text-center">Paper Presentation</h3>
+                            <p class="text-sm text-gray-400 mt-3 card-pop-text text-center px-4">Showcase your innovative ideas and research in electronics.</p>
+                            <span class="mt-6 bg-black/60 px-5 py-2 rounded-full text-xs font-bold border border-cyan/50 text-cyan card-pop-badge backdrop-blur-md">Team Size: 2</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card-container reveal" style="transition-delay: 150ms;">
+                    <div class="card-3d border border-cyan/20">
+                        <div class="card-border-layer"></div>
+                        <div class="card-bg"></div>
+                        <div class="card-content">
+                            <i class="fa-solid fa-microchip text-6xl text-cyan mb-5 card-pop drop-shadow-[0_0_15px_rgba(0,243,255,0.4)]"></i>
+                            <h3 class="text-2xl font-bold font-tech text-white card-pop-text text-center">Circuit Debugging</h3>
+                            <p class="text-sm text-gray-400 mt-3 card-pop-text text-center px-4">Find the bug, fix the circuit! Test your hardware skills.</p>
+                            <span class="mt-6 bg-black/60 px-5 py-2 rounded-full text-xs font-bold border border-cyan/50 text-cyan card-pop-badge backdrop-blur-md">Team Size: 2</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card-container reveal" style="transition-delay: 300ms;">
+                    <div class="card-3d border border-cyan/20">
+                        <div class="card-border-layer"></div>
+                        <div class="card-bg"></div>
+                        <div class="card-content">
+                            <i class="fa-solid fa-laptop-code text-6xl text-cyan mb-5 card-pop drop-shadow-[0_0_15px_rgba(0,243,255,0.4)]"></i>
+                            <h3 class="text-2xl font-bold font-tech text-white card-pop-text text-center">Tech Quiz</h3>
+                            <p class="text-sm text-gray-400 mt-3 card-pop-text text-center px-4">Challenge your brain with hard-hitting ECE questions.</p>
+                            <span class="mt-6 bg-black/60 px-5 py-2 rounded-full text-xs font-bold border border-cyan/50 text-cyan card-pop-badge backdrop-blur-md">Team Size: 2</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Non-Technical Events -->
+            <h3 class="text-2xl font-bold text-gray-300 mb-8 border-l-4 border-[#fc00ff] pl-4 reveal">Non-Technical Events</h3>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <!-- Card 4 -->
+                <div class="card-container non-tech reveal">
+                    <div class="card-3d border border-[#fc00ff]/20">
+                        <div class="card-border-layer"></div>
+                        <div class="card-bg"></div>
+                        <div class="card-content">
+                            <i class="fa-solid fa-gamepad text-6xl text-[#fc00ff] mb-5 card-pop drop-shadow-[0_0_15px_rgba(252,0,255,0.4)]"></i>
+                            <h3 class="text-2xl font-bold font-tech text-white card-pop-text text-center">E-Sports</h3>
+                            <p class="text-sm text-gray-400 mt-3 card-pop-text text-center px-4">Battle it out in BGMI & Free Fire. Prove your squad's dominance.</p>
+                            <span class="mt-6 bg-black/60 px-5 py-2 rounded-full text-xs font-bold border border-[#fc00ff]/50 text-[#fc00ff] card-pop-badge backdrop-blur-md">Squads Only</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="card-container non-tech reveal" style="transition-delay: 150ms;">
+                    <div class="card-3d border border-[#fc00ff]/20">
+                        <div class="card-border-layer"></div>
+                        <div class="card-bg"></div>
+                        <div class="card-content">
+                            <i class="fa-solid fa-map-location-dot text-6xl text-[#fc00ff] mb-5 card-pop drop-shadow-[0_0_15px_rgba(252,0,255,0.4)]"></i>
+                            <h3 class="text-2xl font-bold font-tech text-white card-pop-text text-center">Treasure Hunt</h3>
+                            <p class="text-sm text-gray-400 mt-3 card-pop-text text-center px-4">Solve clues, explore the campus, and find the hidden treasure!</p>
+                            <span class="mt-6 bg-black/60 px-5 py-2 rounded-full text-xs font-bold border border-[#fc00ff]/50 text-[#fc00ff] card-pop-badge backdrop-blur-md">Team Size: 4</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="card-container non-tech reveal" style="transition-delay: 300ms;">
+                    <div class="card-3d border border-[#fc00ff]/20">
+                        <div class="card-border-layer"></div>
+                        <div class="card-bg"></div>
+                        <div class="card-content">
+                            <i class="fa-solid fa-camera-retro text-6xl text-[#fc00ff] mb-5 card-pop drop-shadow-[0_0_15px_rgba(252,0,255,0.4)]"></i>
+                            <h3 class="text-2xl font-bold font-tech text-white card-pop-text text-center">Photography</h3>
+                            <p class="text-sm text-gray-400 mt-3 card-pop-text text-center px-4">Capture the best moments of Sparktron. Theme on spot.</p>
+                            <span class="mt-6 bg-black/60 px-5 py-2 rounded-full text-xs font-bold border border-[#fc00ff]/50 text-[#fc00ff] card-pop-badge backdrop-blur-md">Individual</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-6 bg-[#0f0f0f] border-y border-white/5 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-cyan/5 rounded-full blur-[100px] pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-[#fc00ff]/5 rounded-full blur-[100px] pointer-events-none"></div>
+
+        <div class="container mx-auto max-w-5xl relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-tech font-bold text-white mb-4">
+                    <span class="text-cyan">About</span> Us
+                </h2>
+                <div class="w-24 h-1 bg-cyan mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="bg-cardBg p-8 rounded-2xl border border-white/10 hover:border-cyan/50 transition-colors reveal">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-cyan/10 rounded-lg flex items-center justify-center text-cyan text-2xl">
+                            <i class="fa-solid fa-building-columns"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white">Venue Details</h3>
+                    </div>
+                    <div class="space-y-4 text-gray-300">
+                        <p><strong class="text-cyan">College:</strong> Thamirabharani Engineering College</p>
+                        <p><strong class="text-cyan">Location:</strong> Thatchanallur, Tirunelveli - 627358</p>
+                        <p><strong class="text-cyan">Event Date:</strong> To Be Announced</p>
+                        <p><strong class="text-cyan">Department:</strong> Electronics & Communication Engineering (ECE)</p>
+                    </div>
+                </div>
+
+                <div class="bg-cardBg p-8 rounded-2xl border border-white/10 hover:border-cyan/50 transition-colors reveal" style="transition-delay: 200ms;">
+                    <div class="flex items-center gap-4 mb-6">
+                        <div class="w-12 h-12 bg-cyan/10 rounded-lg flex items-center justify-center text-cyan text-2xl">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold text-white">Management</h3>
+                    </div>
+                    <div class="space-y-4 text-gray-300">
+                        <div class="flex border-b border-white/10 pb-2">
+                            <span class="w-1/3 text-cyan font-semibold">Director:</span>
+                            <span class="w-2/3">[Director Name]</span>
+                        </div>
+                        <div class="flex border-b border-white/10 pb-2">
+                            <span class="w-1/3 text-cyan font-semibold">Secretary:</span>
+                            <span class="w-2/3">[Secretary Name]</span>
+                        </div>
+                        <div class="flex border-b border-white/10 pb-2">
+                            <span class="w-1/3 text-cyan font-semibold">Principal:</span>
+                            <span class="w-2/3">[Principal Name]</span>
+                        </div>
+                        <div class="flex">
+                            <span class="w-1/3 text-cyan font-semibold">HOD (ECE):</span>
+                            <span class="w-2/3">[HOD Name]</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-6 bg-darkBg relative">
+        <div class="container mx-auto max-w-6xl">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-4xl md:text-5xl font-tech font-bold text-white mb-4">
+                    <span class="text-cyan">Contact</span> Info
+                </h2>
+                <div class="w-24 h-1 bg-cyan mx-auto rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="bg-cardBg p-8 rounded-xl border-t-4 border-cyan text-center reveal shadow-lg hover:-translate-y-2 transition-transform">
+                    <i class="fa-solid fa-location-dot text-4xl text-cyan mb-4"></i>
+                    <h3 class="text-xl font-bold text-white mb-2">College Details</h3>
+                    <p class="text-gray-400 text-sm">Thamirabharani Engineering College,<br>Thatchanallur,<br>Tirunelveli, Tamil Nadu.</p>
+                </div>
+
+                <div class="bg-cardBg p-8 rounded-xl border-t-4 border-[#fc00ff] text-center reveal shadow-lg hover:-translate-y-2 transition-transform" style="transition-delay: 150ms;">
+                    <i class="fa-solid fa-user-tie text-4xl text-[#fc00ff] mb-4"></i>
+                    <h3 class="text-xl font-bold text-white mb-2">Coordinators</h3>
+                    <p class="text-gray-400 text-sm mb-2"><strong class="text-white">Student 1 (4th Yr):</strong> +91 98765 43210</p>
+                    <p class="text-gray-400 text-sm mb-2"><strong class="text-white">Student 2 (3rd Yr):</strong> +91 87654 32109</p>
+                    <a href="mailto:sparktron2k26@gmail.com" class="text-sm text-cyan hover:underline mt-2 block">sparktron2k26@gmail.com</a>
+                </div>
+
+                <div class="bg-cardBg p-8 rounded-xl border-t-4 border-yellow-400 text-center reveal shadow-lg hover:-translate-y-2 transition-transform" style="transition-delay: 300ms;">
+                    <i class="fa-solid fa-headset text-4xl text-yellow-400 mb-4"></i>
+                    <h3 class="text-xl font-bold text-white mb-2">Any Queries?</h3>
+                    <p class="text-gray-400 text-sm mb-4">Feel free to reach out to us on Whatsapp or Instagram for quick doubts.</p>
+                    <div class="flex justify-center gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-cyan hover:text-black transition-colors"><i class="fa-brands fa-whatsapp text-xl"></i></a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white hover:bg-[#fc00ff] hover:text-white transition-colors"><i class="fa-brands fa-instagram text-xl"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-6 text-center border-t border-white/10">
+        <p class="text-gray-500 text-sm">
+            &copy; 2026 <span class="text-cyan font-tech">SPARKTRON</span>. All rights reserved.<br>
+            Designed & Developed by ECE Department (2nd, 3rd, 4th Year Students)
+        </p>
+    </footer>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- 1. Custom Smooth Cursor Animation ---
+        const cursorDot = document.getElementById('cursor-dot');
+        const cursorRing = document.getElementById('cursor-ring');
+        
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let ringX = mouseX;
+        let ringY = mouseY;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            
+            // Dot follows mouse exactly
+            cursorDot.style.left = mouseX + 'px';
+            cursorDot.style.top = mouseY + 'px';
+        });
+
+        // Smooth follow animation for the ring
+        function animateCursor() {
+            let dx = mouseX - ringX;
+            let dy = mouseY - ringY;
+            
+            ringX += dx * 0.15; // smooth easing factor
+            ringY += dy * 0.15;
+            
+            cursorRing.style.left = ringX + 'px';
+            cursorRing.style.top = ringY + 'px';
+            
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor(); // Start the loop
+
+        // Interactive states for links & buttons
+        const interactables = document.querySelectorAll('a, button, .card-container, input');
+        interactables.forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                cursorRing.classList.add('hovered');
+            });
+            el.addEventListener('mouseleave', () => {
+                cursorRing.classList.remove('hovered');
+            });
+        });
+
+        // --- 2. Cinematic Loader Animation Logic ---
+        const config = {
+            starsCount: 600,
+            particleCount: 300,
+            timings: {
+                distantLightning1: 1000,
+                distantLightning2: 2200,
+                majorStrike: 3800,
+                redirectDelay: 4000
+            }
+        };
+
+        let canvasStars, ctxStars, canvasFx, ctxFx, sceneWrapper, flashOverlay, welcomeText, mainTitle, finalFade;
+        let width, height, centerX, centerY;
+        let stars = [], particles = [], energyRings = [], activeLightnings = [];
+        let animationFrameId;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            canvasStars = document.getElementById('starsCanvas');
+            ctxStars = canvasStars.getContext('2d');
+            canvasFx = document.getElementById('fxCanvas');
+            ctxFx = canvasFx.getContext('2d');
+            sceneWrapper = document.getElementById('scene-wrapper');
+            flashOverlay = document.getElementById('flashOverlay');
+            welcomeText = document.getElementById('welcomeText');
+            mainTitle = document.getElementById('mainTitle');
+            finalFade = document.getElementById('finalFade');
+            
+            window.addEventListener('resize', resize);
+            resize();
+        });
+
+        function resize() {
+            if(!canvasStars) return;
+            width = window.innerWidth;
+            height = window.innerHeight;
+            centerX = width / 2;
+            centerY = height / 2;
+            
+            canvasStars.width = width;
+            canvasStars.height = height;
+            canvasFx.width = width;
+            canvasFx.height = height;
+        }
+
+        class Star {
+            constructor() { this.init(true); }
+            init(randomizeZ = false) {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.z = randomizeZ ? Math.random() * 2 + 0.1 : 2.5;
+                this.size = Math.random() * 1.5 + 0.2;
+                this.baseAlpha = Math.random() * 0.8 + 0.1;
+                this.alpha = this.baseAlpha;
+                this.twinkleSpeed = Math.random() * 0.03 + 0.005;
+                this.twinkleDir = Math.random() > 0.5 ? 1 : -1;
+            }
+            update() {
+                const dx = this.x - centerX;
+                const dy = this.y - centerY;
+                this.x += dx * 0.0002 * this.z;
+                this.y += dy * 0.0002 * this.z;
+                this.alpha += this.twinkleSpeed * this.twinkleDir;
+                if (this.alpha >= 1 || this.alpha <= 0.1) this.twinkleDir *= -1;
+                if (this.x < 0 || this.x > width || this.y < 0 || this.y > height) {
+                    this.init(false);
+                    this.x = centerX + (Math.random() - 0.5) * (width * 0.2);
+                    this.y = centerY + (Math.random() - 0.5) * (height * 0.2);
+                }
+            }
+            draw(ctx) {
+                ctx.fillStyle = `rgba(255, 255, 255, ${Math.max(0, Math.min(1, this.alpha))})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, Math.max(0.1, this.size - (2 - this.z)*0.5), 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        class Lightning {
+            constructor(startX, startY, endX, endY, isMain = true) {
+                this.path = this.generatePath({x: startX, y: startY}, {x: endX, y: endY}, isMain ? 150 : 50, isMain ? 6 : 4);
+                this.life = 1.0;
+                this.decay = Math.random() * 0.05 + 0.02;
+                this.branches = [];
+                this.isMain = isMain;
+                if (isMain) {
+                    const numBranches = Math.floor(Math.random() * 4) + 3;
+                    for (let i = 0; i < numBranches; i++) {
+                        const branchStartIndex = Math.floor(Math.random() * (this.path.length * 0.8));
+                        const startP = this.path[branchStartIndex];
+                        const angle = Math.atan2(endY - startY, endX - startX) + (Math.random() - 0.5) * 1.5;
+                        const length = (Math.random() * 0.5 + 0.2) * Math.hypot(endX - startX, endY - startY);
+                        this.branches.push(new Lightning(startP.x, startP.y, startP.x + Math.cos(angle) * length, startP.y + Math.sin(angle) * length, false));
+                    }
+                }
+            }
+            generatePath(p1, p2, displacement, iterations) {
+                let points = [p1, p2];
+                for (let i = 0; i < iterations; i++) {
+                    let newPoints = [];
+                    for (let j = 0; j < points.length - 1; j++) {
+                        let start = points[j], end = points[j + 1];
+                        newPoints.push(start);
+                        newPoints.push({x: (start.x + end.x) / 2 + (Math.random() - 0.5) * displacement, y: (start.y + end.y) / 2 + (Math.random() - 0.5) * displacement});
+                    }
+                    newPoints.push(points[points.length - 1]);
+                    points = newPoints;
+                    displacement /= 2;
+                }
+                return points;
+            }
+            update() { this.life -= this.decay; this.branches.forEach(b => b.update()); }
+            draw(ctx) {
+                if (this.life <= 0) return;
+                ctx.beginPath();
+                ctx.moveTo(this.path[0].x, this.path[0].y);
+                for (let i = 1; i < this.path.length; i++) ctx.lineTo(this.path[i].x, this.path[i].y);
+                ctx.shadowBlur = this.isMain ? 30 : 15;
+                ctx.shadowColor = '#00f3ff';
+                ctx.strokeStyle = `rgba(255, 255, 255, ${this.life})`;
+                ctx.lineWidth = this.isMain ? 4 : 1.5;
+                ctx.lineCap = 'round'; ctx.lineJoin = 'miter';
+                ctx.stroke();
+                if(this.isMain) { ctx.shadowBlur = 10; ctx.lineWidth = 2; ctx.stroke(); }
+                ctx.shadowBlur = 0;
+                this.branches.forEach(b => { b.life = this.life; b.draw(ctx); });
+            }
+        }
+
+        function triggerLightning(startX, startY, endX, endY, intensity = 1) {
+            activeLightnings.push(new Lightning(startX, startY, endX, endY, true));
+            flashOverlay.style.opacity = intensity;
+            setTimeout(() => flashOverlay.style.opacity = '0', 50);
+        }
+
+        class Particle {
+            constructor(x, y) {
+                this.x = x; this.y = y;
+                const angle = Math.random() * Math.PI * 2, speed = Math.random() * 15 + 5; 
+                this.vx = Math.cos(angle) * speed; this.vy = Math.sin(angle) * speed;
+                this.life = 1.0; this.decay = Math.random() * 0.02 + 0.01;
+                this.size = Math.random() * 4 + 1;
+                this.color = Math.random() > 0.5 ? '#00f3ff' : '#ffffff';
+            }
+            update() { this.x += this.vx; this.y += this.vy; this.vx *= 0.92; this.vy *= 0.92; this.life -= this.decay; }
+            draw(ctx) {
+                if(this.life <= 0) return;
+                ctx.globalCompositeOperation = 'lighter';
+                ctx.fillStyle = this.color; ctx.globalAlpha = Math.max(0, this.life);
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill();
+                ctx.shadowBlur = 10; ctx.shadowColor = this.color; ctx.fill();
+                ctx.shadowBlur = 0; ctx.globalAlpha = 1.0; ctx.globalCompositeOperation = 'source-over';
+            }
+        }
+
+        class EnergyRing {
+            constructor(x, y) {
+                this.x = x; this.y = y; this.radius = 10; this.life = 1.0;
+                this.decay = 0.015; this.expansionRate = 12; this.thickness = 8;
+            }
+            update() { this.radius += this.expansionRate; this.expansionRate *= 0.96; this.life -= this.decay; }
+            draw(ctx) {
+                if(this.life <= 0) return;
+                ctx.beginPath(); ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.strokeStyle = `rgba(0, 243, 255, ${this.life * 0.5})`;
+                ctx.lineWidth = this.thickness * this.life; ctx.stroke();
+            }
+        }
+
+        function triggerExplosion(x, y) {
+            for(let i=0; i<config.particleCount; i++) particles.push(new Particle(x, y));
+            energyRings.push(new EnergyRing(x, y));
+            setTimeout(() => energyRings.push(new EnergyRing(x, y)), 150);
+        }
+
+        class ThunderAudio {
+            constructor() {
+                try {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    this.ctx = new AudioContext();
+                } catch(e) { this.ctx = null; }
+            }
+            createNoiseBuffer(duration) {
+                if(!this.ctx) return null;
+                const bufferSize = this.ctx.sampleRate * duration;
+                const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+                const data = buffer.getChannelData(0);
+                for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
+                return buffer;
+            }
+            playMajorStrike() {
+                if(!this.ctx) return;
+                if (this.ctx.state === 'suspended') this.ctx.resume().catch(()=>{});
+                const t = this.ctx.currentTime, masterGain = this.ctx.createGain();
+                masterGain.connect(this.ctx.destination); masterGain.gain.value = 1.0;
+
+                const crackNoise = this.ctx.createBufferSource(); crackNoise.buffer = this.createNoiseBuffer(0.5);
+                const crackFilter = this.ctx.createBiquadFilter(); crackFilter.type = 'highpass'; crackFilter.frequency.value = 1000;
+                const crackGain = this.ctx.createGain();
+                crackNoise.connect(crackFilter).connect(crackGain).connect(masterGain);
+                crackGain.gain.setValueAtTime(0, t); crackGain.gain.linearRampToValueAtTime(1.5, t + 0.01); crackGain.gain.exponentialRampToValueAtTime(0.01, t + 0.3);
+                crackNoise.start(t);
+
+                const boomOsc = this.ctx.createOscillator(); boomOsc.type = 'triangle';
+                const boomGain = this.ctx.createGain();
+                boomOsc.connect(boomGain).connect(masterGain);
+                boomOsc.frequency.setValueAtTime(150, t); boomOsc.frequency.exponentialRampToValueAtTime(20, t + 0.5);
+                boomGain.gain.setValueAtTime(0, t); boomGain.gain.linearRampToValueAtTime(2.0, t + 0.05); boomGain.gain.exponentialRampToValueAtTime(0.01, t + 1.5);
+                boomOsc.start(t); boomOsc.stop(t + 2);
+
+                const rumbleNoise = this.ctx.createBufferSource(); rumbleNoise.buffer = this.createNoiseBuffer(5.0);
+                const rumbleFilter = this.ctx.createBiquadFilter(); rumbleFilter.type = 'lowpass'; rumbleFilter.frequency.value = 400; rumbleFilter.Q.value = 5; 
+                const rumbleGain = this.ctx.createGain();
+                rumbleNoise.connect(rumbleFilter).connect(rumbleGain).connect(masterGain);
+                rumbleGain.gain.setValueAtTime(0, t); rumbleGain.gain.linearRampToValueAtTime(0, t + 0.1); rumbleGain.gain.linearRampToValueAtTime(1.5, t + 0.3);
+                rumbleGain.gain.linearRampToValueAtTime(0.8, t + 1.0); rumbleGain.gain.linearRampToValueAtTime(1.0, t + 1.5); rumbleGain.gain.linearRampToValueAtTime(0.4, t + 2.5); rumbleGain.gain.linearRampToValueAtTime(0.6, t + 3.0); rumbleGain.gain.exponentialRampToValueAtTime(0.01, t + 4.8);
+                rumbleNoise.start(t);
+            }
+            playDistantStrike() {
+                if(!this.ctx) return;
+                if (this.ctx.state === 'suspended') this.ctx.resume().catch(()=>{});
+                const t = this.ctx.currentTime, noise = this.ctx.createBufferSource(); noise.buffer = this.createNoiseBuffer(2.0);
+                const filter = this.ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 300;
+                const gain = this.ctx.createGain(); gain.gain.setValueAtTime(0, t); gain.gain.linearRampToValueAtTime(0.3, t + 0.2); gain.gain.exponentialRampToValueAtTime(0.01, t + 1.8);
+                noise.connect(filter).connect(gain).connect(this.ctx.destination); noise.start(t);
+            }
+        }
+
+        const audioSynth = new ThunderAudio();
+
+        function animate() {
+            ctxStars.clearRect(0, 0, width, height);
+            stars.forEach(star => { star.update(); star.draw(ctxStars); });
+            ctxFx.clearRect(0, 0, width, height);
+            
+            energyRings = energyRings.filter(r => r.life > 0);
+            energyRings.forEach(r => { r.update(); r.draw(ctxFx); });
+            
+            particles = particles.filter(p => p.life > 0);
+            particles.forEach(p => { p.update(); p.draw(ctxFx); });
+            
+            activeLightnings = activeLightnings.filter(l => l.life > 0);
+            activeLightnings.forEach(l => { l.update(); l.draw(ctxFx); });
+
+            animationFrameId = requestAnimationFrame(animate);
+        }
+
+        function startSequence() {
+            for (let i = 0; i < config.starsCount; i++) stars.push(new Star());
+            animate();
+
+            setTimeout(() => { triggerLightning(Math.random() * width, 0, Math.random() * width, height * 0.4, 0.3); audioSynth.playDistantStrike(); }, config.timings.distantLightning1);
+            setTimeout(() => { triggerLightning(Math.random() * width, 0, Math.random() * width, height * 0.6, 0.5); audioSynth.playDistantStrike(); }, config.timings.distantLightning2);
+            
+            setTimeout(() => {
+                triggerLightning(centerX + (Math.random()*200 - 100), 0, centerX, centerY, 1.0);
+                audioSynth.playMajorStrike();
+                sceneWrapper.classList.add('shake-active');
+                triggerExplosion(centerX, centerY);
+                
+                welcomeText.classList.remove('subtitle-hidden'); welcomeText.classList.add('subtitle-active');
+                mainTitle.classList.remove('reveal-hidden'); mainTitle.classList.add('reveal-active');
+
+                setTimeout(() => sceneWrapper.classList.remove('shake-active'), 600);
+            }, config.timings.majorStrike);
+
+            setTimeout(() => {
+                finalFade.classList.add('fade-out-active');
+                setTimeout(() => {
+                    document.getElementById('loader-wrapper').style.display = 'none';
+                    cancelAnimationFrame(animationFrameId);
+                    
+                    handleScrollAnimations(); 
+                    setTimeout(heroTypeEffect, 500); 
+                }, 1500);
+            }, config.timings.majorStrike + config.timings.redirectDelay);
+        }
+
+        window.addEventListener('load', startSequence);
+
+        // --- 3. Hero Typing Effect ---
+        const typingTextElement = document.getElementById('typing-text');
+        const textArray = [
+            "Department of ECE",
+            "Organized by 2nd, 3rd & 4th Year Students",
+            "A National Level Technical Symposium"
+        ];
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function heroTypeEffect() {
+            const currentText = textArray[textIndex];
+            
+            if (isDeleting) {
+                typingTextElement.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingTextElement.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 50 : 100;
+
+            if (!isDeleting && charIndex === currentText.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % textArray.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(heroTypeEffect, typeSpeed);
+        }
+
+        // --- 4. 3D Card Hover & Tilt Effect ---
+        const cards = document.querySelectorAll('.card-container');
+        cards.forEach(card => {
+            const card3d = card.querySelector('.card-3d');
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateX = ((y - centerY) / centerY) * -20;
+                const rotateY = ((x - centerX) / centerX) * 20;
+                card3d.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+            });
+            card.addEventListener('mouseleave', () => {
+                card3d.style.transform = `rotateX(0deg) rotateY(0deg)`;
+            });
+        });
+
+        // --- 5. Enhanced Scroll Reveal Animations ---
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        function handleScrollAnimations() {
+            revealElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if(rect.top < window.innerHeight - 50) {
+                    el.classList.add('active');
+                }
+            });
+        }
+
+        // --- 6. Navbar active state on scroll (FIXED BUG) ---
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            
+            // Highlight based on section's top position
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                // Use a dynamic threshold based on window height
+                if (pageYOffset >= (sectionTop - window.innerHeight / 3)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            // Fallback for the last section (Contact)
+            // If the user has scrolled to the absolute bottom of the page
+            if ((window.innerHeight + Math.round(window.scrollY)) >= document.body.offsetHeight - 50) {
+                current = 'contact';
+            }
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current)) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // --- 7. Mobile Menu Toggle ---
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('flex');
+        });
+
+        const mobileLinks = mobileMenu.querySelectorAll('a');
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenu.classList.remove('flex');
+            });
+        });
+    </script>
+</body>
+</html>
